@@ -227,8 +227,12 @@ class CardMeaning extends StatelessWidget {
 // ------------------------------------------------------------------ reading
 
 class TarotReadingScreen extends StatefulWidget {
-  const TarotReadingScreen({super.key, required this.spread});
+  const TarotReadingScreen({super.key, required this.spread, this.preset, this.presetQuestion});
   final TarotSpread spread;
+
+  /// Lá bài đặt sẵn, đã lật (chỉ dùng khi chụp ảnh store).
+  final List<String>? preset;
+  final String? presetQuestion;
 
   @override
   State<TarotReadingScreen> createState() => _TarotReadingScreenState();
@@ -238,6 +242,17 @@ class _TarotReadingScreenState extends State<TarotReadingScreen> {
   final _question = TextEditingController();
   List<Drawn>? _cards;
   late List<bool> _open;
+
+  @override
+  void initState() {
+    super.initState();
+    final ids = widget.preset;
+    if (ids != null) {
+      _question.text = widget.presetQuestion ?? '';
+      _cards = [for (final id in ids) Drawn(Content.instance.tarot.firstWhere((c) => c.id == id), false)];
+      _open = List.filled(_cards!.length, true);
+    }
+  }
 
   @override
   void dispose() {

@@ -5,6 +5,7 @@ import '../services/astro.dart';
 import '../services/content_repository.dart';
 import '../services/profile_service.dart';
 import '../theme.dart';
+import '../widgets/adaptive.dart';
 import '../widgets/common.dart';
 
 const _hanzi = ['鼠', '牛', '虎', '兔', '龍', '蛇', '馬', '羊', '猴', '雞', '狗', '豬'];
@@ -68,8 +69,8 @@ class _ChineseZodiacScreenState extends State<ChineseZodiacScreen> {
       appBar: AppBar(title: const Text('Chinese Zodiac')),
       body: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 720),
-          child: ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 32), children: [
+          constraints: BoxConstraints(maxWidth: adaptiveMaxWidth(context)),
+          child: AdaptiveListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 32), children: [
             SizedBox(
               height: 92,
               child: ListView.separated(
@@ -139,6 +140,7 @@ class _ChineseZodiacScreenState extends State<ChineseZodiacScreen> {
                 ]),
               ]),
             ),
+            const ColumnBreak(),
             const SectionTitle('Strengths & challenges'),
             Panel(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

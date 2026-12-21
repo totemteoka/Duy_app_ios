@@ -5,6 +5,7 @@ import '../data/signs.dart';
 import '../services/horoscope_engine.dart';
 import '../services/profile_service.dart';
 import '../theme.dart';
+import '../widgets/adaptive.dart';
 import '../widgets/common.dart';
 
 enum _Focus { overall, love, career, money }
@@ -53,8 +54,8 @@ class _LuckyDaysScreenState extends State<LuckyDaysScreen> {
       appBar: AppBar(title: const Text('Lucky Days')),
       body: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 720),
-          child: ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 32), children: [
+          constraints: BoxConstraints(maxWidth: adaptiveMaxWidth(context)),
+          child: AdaptiveListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 32), children: [
             Row(children: [
               SignBadge(sign, size: 44),
               const SizedBox(width: 12),
@@ -134,6 +135,7 @@ class _LuckyDaysScreenState extends State<LuckyDaysScreen> {
                 ]),
               ),
             ),
+            const ColumnBreak(),
             const SectionTitle('Your best days'),
             ProGate(
               reason: 'Unlock your best days with PRO',

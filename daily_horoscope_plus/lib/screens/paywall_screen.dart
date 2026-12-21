@@ -14,8 +14,11 @@ Future<void> openPaywall(BuildContext context, {String? reason}) => Navigator.pu
     );
 
 class PaywallScreen extends StatefulWidget {
-  const PaywallScreen({super.key, this.reason});
+  const PaywallScreen({super.key, this.reason, this.initialPlan});
   final String? reason;
+
+  /// Gói chọn sẵn: weekly / monthly / annual (dùng khi chụp ảnh review).
+  final String? initialPlan;
 
   @override
   State<PaywallScreen> createState() => _PaywallScreenState();
@@ -179,7 +182,9 @@ class _PaywallScreenState extends State<PaywallScreen> {
     final plans = _plans(p);
     if (_selected == null || !plans.contains(_selected)) {
       // Mặc định chọn gói có dùng thử miễn phí.
-      _selected = plans.where((k) => k.hasTrial).firstOrNull ?? plans.firstOrNull;
+      _selected = plans.where((k) => k.type.name == widget.initialPlan).firstOrNull ??
+          plans.where((k) => k.hasTrial).firstOrNull ??
+          plans.firstOrNull;
     }
     final sel = _selected;
     final canBuy = !p.isPremium && plans.isNotEmpty && sel != null;

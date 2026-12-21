@@ -9,6 +9,7 @@ import 'services/engagement_service.dart';
 import 'services/notification_service.dart';
 import 'services/premium_service.dart';
 import 'services/profile_service.dart';
+import 'shot_mode.dart';
 import 'theme.dart';
 
 Future<void> main() async {
@@ -16,6 +17,7 @@ Future<void> main() async {
   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light);
 
   final profile = ProfileService();
+  ShotMode.prepare();
   final premium = PremiumService();
   final engagement = EngagementService();
   await Future.wait([profile.load(), engagement.load(), Content.instance.load()]);
@@ -49,7 +51,8 @@ class HoroscopeApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: buildTheme(),
       builder: (context, child) => AppBackground(child: child!),
-      home: onboarded ? const HomeShell() : const OnboardingScreen(),
+      initialRoute: '/',
+      home: ShotMode.enabled ? ShotMode.home() : (onboarded ? const HomeShell() : const OnboardingScreen()),
     );
   }
 }

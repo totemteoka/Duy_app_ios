@@ -19,7 +19,11 @@ class PremiumService extends ChangeNotifier {
 
   /// Bật để thử giao diện Premium khi chưa có khóa RevenueCat:
   ///   flutter run --dart-define=FAKE_PREMIUM=true
-  static const _fakePremium = bool.fromEnvironment('FAKE_PREMIUM');
+  static const _fakePremiumFlag = bool.fromEnvironment('FAKE_PREMIUM');
+
+  /// Bản chụp ảnh store tắt giả lập PRO khi mở màn paywall (xem lib/shot_mode.dart).
+  static bool fakeOverride = true;
+  static bool get _fakePremium => _fakePremiumFlag && fakeOverride && !kReleaseMode;
 
   bool configured = false;
   bool isPremium = false;

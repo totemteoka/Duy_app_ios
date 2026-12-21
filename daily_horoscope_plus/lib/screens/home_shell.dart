@@ -7,10 +7,12 @@ import 'match_tab.dart';
 import 'settings_screen.dart';
 import 'tarot_tab.dart';
 import 'today_tab.dart';
+import '../widgets/adaptive.dart';
 
 /// Khung chính với 4 tab dưới cùng.
 class HomeShell extends StatefulWidget {
-  const HomeShell({super.key});
+  const HomeShell({super.key, this.initialIndex = 0});
+  final int initialIndex;
 
   static const today = 0, tarot = 1, discover = 2, match = 3;
 
@@ -19,7 +21,7 @@ class HomeShell extends StatefulWidget {
 }
 
 class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
-  int _index = 0;
+  late int _index = widget.initialIndex;
 
   static const _titles = ['Horoscope', 'Tarot', 'Discover', 'Compatibility'];
 
@@ -44,8 +46,25 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
     }
   }
 
+  static const _dest = [
+    (Icons.wb_sunny_outlined, Icons.wb_sunny, 'Today'),
+    (Icons.style_outlined, Icons.style, 'Tarot'),
+    (Icons.explore_outlined, Icons.explore, 'Discover'),
+    (Icons.favorite_border, Icons.favorite, 'Match'),
+  ];
+
   @override
   Widget build(BuildContext context) {
+    final wide = isWide(context);
+    final pages = IndexedStack(
+      index: _index,
+      children: [
+        TodayTab(onOpenTab: (i) => setState(() => _index = i)),
+        const TarotTab(),
+        const DiscoverTab(),
+        const MatchTab(),
+      ],
+    );
     return Scaffold(
       appBar: AppBar(
         title: Text(_titles[_index]),
@@ -57,25 +76,35 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
           ),
         ],
       ),
-      body: IndexedStack(
-        index: _index,
-        children: [
-          TodayTab(onOpenTab: (i) => setState(() => _index = i)),
-          const TarotTab(),
-          const DiscoverTab(),
-          const MatchTab(),
-        ],
-      ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
-        onDestinationSelected: (i) => setState(() => _index = i),
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.wb_sunny_outlined), selectedIcon: Icon(Icons.wb_sunny), label: 'Today'),
-          NavigationDestination(icon: Icon(Icons.style_outlined), selectedIcon: Icon(Icons.style), label: 'Tarot'),
-          NavigationDestination(icon: Icon(Icons.explore_outlined), selectedIcon: Icon(Icons.explore), label: 'Discover'),
-          NavigationDestination(icon: Icon(Icons.favorite_border), selectedIcon: Icon(Icons.favorite), label: 'Match'),
-        ],
-      ),
+      // Màn lớn: thanh điều hướng dọc bên trái; điện thoại dọc: thanh dưới.
+      body: wide
+          ? Row(
+              children: [
+                NavigationRail(
+                  selectedIndex: _index,
+                  onDestinationSelected: (i) => setState(() => _index = i),
+                  labelType: NavigationRailLabelType.all,
+                  groupAlignment: -0.85,
+                  minWidth: 96,
+                  destinations: [
+                    for (final d in _dest)
+                      NavigationRailDestination(icon: Icon(d.$1), selectedIcon: Icon(d.$2), label: Text(d.$3)),
+                  ],
+                ),
+                const VerticalDivider(width: 1),
+                Expanded(child: pages),
+              ],
+            )
+          : pages,
+      bottomNavigationBar: wide
+          ? null
+          : NavigationBar(
+              selectedIndex: _index,
+              onDestinationSelected: (i) => setState(() => _index = i),
+              destinations: [
+                for (final d in _dest) NavigationDestination(icon: Icon(d.$1), selectedIcon: Icon(d.$2), label: d.$3),
+              ],
+            ),
     );
   }
 }

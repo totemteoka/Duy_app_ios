@@ -9,6 +9,7 @@ import '../services/content_repository.dart';
 import '../services/horoscope_engine.dart';
 import '../services/profile_service.dart';
 import '../theme.dart';
+import '../widgets/adaptive.dart';
 import '../widgets/common.dart';
 
 String _dayMonth(DateTime d) {
@@ -89,8 +90,8 @@ class MoonScreen extends StatelessWidget {
       appBar: AppBar(title: const Text('Moon')),
       body: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 720),
-          child: ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 32), children: [
+          constraints: BoxConstraints(maxWidth: adaptiveMaxWidth(context)),
+          child: AdaptiveListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 32), children: [
             Panel(
               child: Column(children: [
                 MoonDisc(elongation: elong, size: 130),
@@ -129,6 +130,7 @@ class MoonScreen extends StatelessWidget {
                 ]),
               ),
             ],
+            const ColumnBreak(),
             const SectionTitle('Your moon sign', trailing: ProBadge()),
             ProGate(
               reason: 'Discover your Moon sign with PRO',
