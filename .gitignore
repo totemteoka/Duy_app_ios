@@ -1,0 +1,52 @@
+# ===== Chung cho mọi app trong thư mục App_Duy_IOS =====
+# Mỗi app là một thư mục con; .gitignore riêng của từng app vẫn được áp dụng thêm.
+
+# Hệ điều hành / IDE
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+*.iml
+.vscode/
+
+# Flutter / Dart
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.pub-cache/
+**/.pub/
+**/build/
+**/coverage/
+
+# Android
+**/android/.gradle/
+**/android/local.properties
+**/android/app/debug/
+**/android/app/profile/
+**/android/app/release/
+**/android/**/GeneratedPluginRegistrant.java
+*.apk
+*.aab
+
+# iOS
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/Flutter/.last_build_id
+**/ios/Runner/GeneratedPluginRegistrant.*
+**/xcuserdata/
+*.ipa
+*.dSYM.zip
+
+# Khóa bí mật / chứng chỉ — KHÔNG BAO GIỜ đẩy lên
+*.jks
+*.keystore
+**/key.properties
+*.p8
+*.p12
+*.cer
+*.mobileprovision
+.env
+.env.*
+**/secrets/
