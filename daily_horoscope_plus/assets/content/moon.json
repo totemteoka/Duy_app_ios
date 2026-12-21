@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "phases": [
+    {
+      "id": "new_moon",
+      "name": "New Moon",
+      "meaning": "The sky goes dark and quiet, giving you a clean slate and a pause before the next cycle begins. This is the season of seeds, when intentions planted in stillness have room to take root.",
+      "do": ["Set one clear intention", "Rest and recharge", "Start a fresh habit"],
+      "avoid": ["Rushing big decisions", "Overfilling your schedule"],
+      "ritual": "Light a candle, sit quietly for a few minutes and write down three things you want to grow this month. Fold the page and keep it somewhere you will see it again at the Full Moon."
+    },
+    {
+      "id": "waxing_crescent",
+      "name": "Waxing Crescent",
+      "meaning": "A slim sliver of light returns, and with it a gentle burst of hope and motivation. Your intentions are sprouting, and small, steady actions help them find their feet.",
+      "do": ["Take a first small step", "Gather information", "Share your plans with a friend"],
+      "avoid": ["Doubting yourself", "Giving up too early"],
+      "ritual": "Write down one tiny action you can take today toward your intention, then do it before bed. Ask yourself what support you need and who could help you."
+    },
+    {
+      "id": "first_quarter",
+      "name": "First Quarter",
+      "meaning": "Half the Moon is lit, and the energy shifts from dreaming to doing, sometimes with a little friction. Obstacles appear to test your commitment, and pushing through them builds real momentum.",
+      "do": ["Make a decision you have delayed", "Tackle a challenge head-on", "Adjust your plan"],
+      "avoid": ["Avoiding conflict entirely", "Losing patience with slow progress"],
+      "ritual": "Journal about the biggest obstacle in your way and list two creative ways around it. End by writing one sentence that reminds you why your goal matters."
+    },
+    {
+      "id": "waxing_gibbous",
+      "name": "Waxing Gibbous",
+      "meaning": "The Moon is almost full, and so is the sense that something important is about to arrive. This is a time to refine, polish and fine-tune rather than start from scratch.",
+      "do": ["Review your progress", "Polish your work", "Practise patience"],
+      "avoid": ["Perfectionism that stalls you", "Starting brand-new projects"],
+      "ritual": "Look back at what you have done since the New Moon and note one thing that worked well and one thing to tweak. Thank yourself out loud for the effort you have already given."
+    },
+    {
+      "id": "full_moon",
+      "name": "Full Moon",
+      "meaning": "The Moon shines at its brightest, lighting up feelings, truths and results that were hidden in shadow. Emotions run high, making this a powerful time for celebration, release and clarity.",
+      "do": ["Celebrate your wins", "Release what no longer serves you", "Spend time outdoors under the moonlight"],
+      "avoid": ["Reacting impulsively", "Starting arguments when tired"],
+      "ritual": "Write down a habit, worry or belief you are ready to let go of, then tear up the paper or safely burn it. Follow it with a list of three things you feel grateful for right now."
+    },
+    {
+      "id": "waning_gibbous",
+      "name": "Waning Gibbous",
+      "meaning": "The light begins to soften, inviting you to digest what the Full Moon revealed. This is a phase of gratitude, sharing and passing on what you have learned.",
+      "do": ["Express gratitude", "Teach or mentor someone", "Reflect on lessons learned"],
+      "avoid": ["Holding on to resentment", "Overcommitting your energy"],
+      "ritual": "Send a short thank-you message to someone who helped you this month. Then journal about the most valuable lesson the past two weeks have taught you."
+    },
+    {
+      "id": "last_quarter",
+      "name": "Last Quarter",
+      "meaning": "Half the Moon fades, and the energy turns toward clearing, forgiving and making space. It is an ideal time to close loops and let go of anything weighing you down.",
+      "do": ["Declutter your space", "Forgive and move forward", "Finish lingering tasks"],
+      "avoid": ["Starting new commitments", "Dwelling on the past"],
+      "ritual": "Choose one drawer, folder or corner of your home and clear it completely. As you work, name one emotional weight you are ready to set down as well."
+    },
+    {
+      "id": "waning_crescent",
+      "name": "Waning Crescent",
+      "meaning": "Only a whisper of light remains, and your body and mind may naturally crave rest and quiet. This is the deep breath before a new beginning, perfect for reflection and surrender.",
+      "do": ["Rest deeply", "Meditate or daydream", "Listen to your intuition"],
+      "avoid": ["Pushing yourself too hard", "Filling every quiet moment"],
+      "ritual": "Before sleep, dim the lights and let your thoughts drift without judgement for ten minutes. Write down any dream, image or feeling that stays with you as a hint for the cycle ahead."
+    }
+  ],
+  "moon_signs": [
+    {
+      "id": "aries",
+      "name": "Moon in Aries",
+      "summary": "Your feelings arrive fast and bright, like a match being struck. You react honestly and immediately, then move on just as quickly once the moment passes. Courage is your emotional language, and you would rather act than sit with uncertainty.",
+      "needs": "You feel safe when you have freedom to act and a partner who does not stifle your spontaneity.",
+      "love": "You fall hard and fast, bringing passion and excitement to every romance. A partner who enjoys a little playful challenge keeps your heart engaged.",
+      "self_care": "Burn off restless emotion with a brisk workout or a fast walk before making big decisions."
+    },
+    {
+      "id": "taurus",
+      "name": "Moon in Taurus",
+      "summary": "You are emotionally steady, grounded and calm, a comforting presence in any storm. Comfort, beauty and routine soothe you deeply. Once your heart is set, it rarely changes direction.",
+      "needs": "You feel safe with stability, physical comfort and people who keep their promises.",
+      "love": "You are loyal, sensual and devoted, showing love through touch, food and steady presence. You need a partner who values commitment as much as you do.",
+      "self_care": "Treat yourself to a slow meal, a warm bath or time in a garden to restore your calm."
+    },
+    {
+      "id": "gemini",
+      "name": "Moon in Gemini",
+      "summary": "You process feelings by talking, writing and thinking them through. Your moods shift quickly, keeping life interesting for you and those around you. Curiosity and conversation are your emotional lifelines.",
+      "needs": "You feel safe when you can share your thoughts freely and feel mentally stimulated.",
+      "love": "You need a partner who is also a friend and a great conversationalist. Laughter, wit and variety keep your romantic spark alive.",
+      "self_care": "Journal or call a friend to untangle busy thoughts when they start to swirl."
+    },
+    {
+      "id": "cancer",
+      "name": "Moon in Cancer",
+      "summary": "The Moon is at home in Cancer, so your emotions run deep and your intuition is strong. You are nurturing, protective and deeply attached to family and memories. Your heart is tender, though you may hide it behind a protective shell.",
+      "needs": "You feel safe in a warm home surrounded by people who truly care for you.",
+      "love": "You are a devoted, nurturing partner who creates a cosy emotional nest. You need reassurance and loyalty to open your heart fully.",
+      "self_care": "Cook a comforting meal or spend quiet time at home to recharge your emotional batteries."
+    },
+    {
+      "id": "leo",
+      "name": "Moon in Leo",
+      "summary": "Your feelings are big, warm and expressive, and you shine when you feel appreciated. You are generous with affection and love to make others feel special. Pride runs deep, so feeling unseen can hurt more than you admit.",
+      "needs": "You feel safe when you are admired, appreciated and free to express yourself.",
+      "love": "You are a romantic, generous partner who loves grand gestures. A partner who celebrates you openly wins your loyal heart.",
+      "self_care": "Do something creative or playful that lets your inner light shine just for yourself."
+    },
+    {
+      "id": "virgo",
+      "name": "Moon in Virgo",
+      "summary": "You feel calmest when life is organised and you can be useful to others. You process emotions by analysing them, often seeking practical solutions. Beneath your modesty is a deep desire to care for and help those you love.",
+      "needs": "You feel safe when your world is orderly and your efforts are appreciated.",
+      "love": "You show love through acts of service and thoughtful details. You need a partner who notices your quiet care and returns it gently.",
+      "self_care": "Tidy one small space or make a simple to-do list to ease an anxious mind."
+    },
+    {
+      "id": "libra",
+      "name": "Moon in Libra",
+      "summary": "You seek harmony and balance in every relationship and environment. You are diplomatic, charming and sensitive to the moods of others. Conflict unsettles you, so you often smooth things over before tension can grow.",
+      "needs": "You feel safe in peaceful, beautiful surroundings with fair and kind companions.",
+      "love": "You are romantic and attentive, flourishing in a balanced partnership. A partner who values fairness and beauty brings out your best.",
+      "self_care": "Surround yourself with music, art or flowers to restore your inner balance."
+    },
+    {
+      "id": "scorpio",
+      "name": "Moon in Scorpio",
+      "summary": "Your emotions run intensely deep, and you feel everything with remarkable power. You are loyal, perceptive and private, sensing hidden truths with ease. Trust is precious to you, and betrayal is hard to forgive.",
+      "needs": "You feel safe with deep honesty, loyalty and emotional intimacy.",
+      "love": "You love passionately and completely, seeking a soul-deep connection. A partner who is transparent and devoted earns your fierce loyalty.",
+      "self_care": "Write out intense feelings privately and let them go before they turn into brooding."
+    },
+    {
+      "id": "sagittarius",
+      "name": "Moon in Sagittarius",
+      "summary": "You are optimistic, adventurous and always looking for meaning beyond the horizon. Your spirits lift with travel, learning and big ideas. You dislike emotional heaviness and prefer to find the silver lining.",
+      "needs": "You feel safe with freedom, honesty and room to explore.",
+      "love": "You bring enthusiasm and humour to love, and you need a partner who shares your hunger for adventure. Freedom within commitment keeps you happy.",
+      "self_care": "Take a new route, read something inspiring or plan a trip to refresh your spirit."
+    },
+    {
+      "id": "capricorn",
+      "name": "Moon in Capricorn",
+      "summary": "You approach emotions with maturity and self-control, often appearing calm even when feelings run deep. You find security in achievement, structure and responsibility. Beneath the composed exterior is a loyal, caring heart.",
+      "needs": "You feel safe when you have a plan, stability and respect from those around you.",
+      "love": "You are a dependable, committed partner who shows love through reliability and long-term plans. A partner who appreciates your quiet devotion will feel deeply supported.",
+      "self_care": "Allow yourself unstructured downtime without guilt to balance your hard work."
+    },
+    {
+      "id": "aquarius",
+      "name": "Moon in Aquarius",
+      "summary": "You process emotions through ideas and perspective, often stepping back to understand them. You value friendship, independence and causes bigger than yourself. Your unique outlook makes you a refreshing and loyal friend.",
+      "needs": "You feel safe when you are free to be yourself and respected for your individuality.",
+      "love": "You need a partner who is also your best friend and respects your independence. Shared ideals and open conversation keep your heart engaged.",
+      "self_care": "Connect with like-minded friends or explore a new idea that excites your mind."
+    },
+    {
+      "id": "pisces",
+      "name": "Moon in Pisces",
+      "summary": "You are deeply empathetic and intuitive, absorbing the emotions around you like a sponge. Your imagination is rich, and you often express feelings through art, music or dreams. Compassion flows naturally from you, though you need protection from emotional overwhelm.",
+      "needs": "You feel safe in gentle, compassionate spaces where you can retreat and dream.",
+      "love": "You are a tender, romantic partner who loves with your whole soul. A partner who is kind and emotionally aware helps you feel truly understood.",
+      "self_care": "Spend time near water or listen to soothing music to cleanse your emotional energy."
+    }
+  ],
+  "transits": [
+    {
+      "id": "aries",
+      "text": "With the Moon in Aries, everyone feels a surge of energy and a desire to get things moving. Tempers may run a little hot, so channel the fire into action rather than arguments.",
+      "good_for": ["Starting new projects", "Exercise", "Bold decisions"]
+    },
+    {
+      "id": "taurus",
+      "text": "The Moon in Taurus slows the pace and invites comfort, pleasure and steady progress. It is a lovely day to enjoy good food, nature and simple routines.",
+      "good_for": ["Financial planning", "Gardening", "Relaxing treats"]
+    },
+    {
+      "id": "gemini",
+      "text": "The Moon in Gemini brings chatter, curiosity and a buzzing social atmosphere. Messages fly, ideas spark and attention spans may be short.",
+      "good_for": ["Networking", "Writing and emails", "Learning something new"]
+    },
+    {
+      "id": "cancer",
+      "text": "The Moon in its home sign of Cancer turns hearts toward family, home and emotional comfort. Feelings run deeper than usual, so gentleness goes a long way.",
+      "good_for": ["Family time", "Cooking at home", "Nurturing self-care"]
+    },
+    {
+      "id": "leo",
+      "text": "The Moon in Leo brings warmth, playfulness and a desire to be seen. It is a great day to express yourself and celebrate others generously.",
+      "good_for": ["Creative projects", "Dates and parties", "Performing or presenting"]
+    },
+    {
+      "id": "virgo",
+      "text": "The Moon in Virgo encourages tidiness, organisation and practical problem-solving. Small improvements bring big satisfaction today.",
+      "good_for": ["Organising", "Health routines", "Detailed work"]
+    },
+    {
+      "id": "libra",
+      "text": "The Moon in Libra highlights harmony, beauty and relationships. People feel more cooperative and eager to find common ground.",
+      "good_for": ["Partnerships", "Beauty treatments", "Resolving disagreements"]
+    },
+    {
+      "id": "scorpio",
+      "text": "The Moon in Scorpio deepens emotions and sharpens intuition. It is a powerful day for honesty, intimacy and getting to the heart of things.",
+      "good_for": ["Deep conversations", "Research", "Letting go of the past"]
+    },
+    {
+      "id": "sagittarius",
+      "text": "The Moon in Sagittarius lifts spirits and sparks a sense of adventure. Optimism is high, though promises may be bigger than plans.",
+      "good_for": ["Travel", "Learning", "Outdoor fun"]
+    },
+    {
+      "id": "capricorn",
+      "text": "The Moon in Capricorn brings focus, discipline and a serious approach to goals. It is a productive day to build structure and plan ahead.",
+      "good_for": ["Career moves", "Long-term planning", "Finishing tasks"]
+    },
+    {
+      "id": "aquarius",
+      "text": "The Moon in Aquarius sparks innovation, friendship and a love of the unusual. People crave freedom and fresh perspectives today.",
+      "good_for": ["Group activities", "Brainstorming", "Trying something different"]
+    },
+    {
+      "id": "pisces",
+      "text": "The Moon in Pisces softens the world, heightening intuition, dreams and compassion. Boundaries blur, so rest and creativity feel especially nourishing.",
+      "good_for": ["Art and music", "Meditation", "Acts of kindness"]
+    }
+  ]
+}

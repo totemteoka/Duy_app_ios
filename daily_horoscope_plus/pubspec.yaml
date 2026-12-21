@@ -1,0 +1,50 @@
+name: daily_horoscope_plus
+description: "Daily Horoscope Plus - personalized daily horoscope, compatibility and lucky numbers."
+publish_to: 'none'
+
+# version: <tên phiên bản>+<số build>
+# Bản trên App Store đang là 1.6.2 nên bản mới phải lớn hơn.
+version: 2.0.0+20
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.14.0
+  cupertino_icons: ^1.0.8
+  provider: ^6.1.2
+  shared_preferences: ^2.3.2
+  purchases_flutter: ^12.5.0
+  url_launcher: ^6.3.0
+  share_plus: ^13.3.1
+  flutter_local_notifications: ^23.2.0
+  timezone: ^0.11.2
+  flutter_timezone: ^5.1.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    # Nội dung mở rộng (tarot, con giáp, mặt trăng): sửa JSON là cập nhật được nội dung.
+    - assets/content/
+  # Ký hiệu 12 cung (cắt từ Noto Sans Symbols, giấy phép SIL OFL 1.1),
+  # để iOS và Android hiện giống nhau thay vì emoji màu.
+  fonts:
+    - family: Zodiac
+      fonts:
+        - asset: assets/fonts/ZodiacSymbols.ttf
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/app_icon.png"
+  remove_alpha_ios: true
+  min_sdk_android: 24
