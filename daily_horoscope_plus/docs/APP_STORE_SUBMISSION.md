@@ -87,7 +87,7 @@ App đọc gói từ RevenueCat, không ghi Product ID trong code.
 
    ```
    flutter pub get
-   cd ios && pod install && cd ..
+   # Không cần CocoaPods: mọi plugin dùng Swift Package Manager. Đừng chạy pod install.
    flutter build ipa --release --dart-define=RC_IOS_KEY=appl_xxx
    ```
 
