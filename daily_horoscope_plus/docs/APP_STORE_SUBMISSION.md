@@ -51,7 +51,7 @@ Thứ tự **Level** trong group (kéo thả): Level 1 = Yearly, Level 2 = Month
 ### 1.3. Review Information của từng gói
 
 - **Screenshot:** ảnh trong `store_screenshots/subscription_review/`.
-  - `weekly_review.png`, `monthly_review.png`, `yearly_review.png`, cỡ 1179x1800.
+  - `weekly_review.png`, `monthly_review.png`, `yearly_review.png`, cỡ **1290x2796** (cỡ màn iPhone 6.9" dọc, đúng chuẩn ảnh của App Store).
   - Mỗi ảnh là màn PRO đang chọn đúng gói đó. Giá trong ảnh khớp bảng trên.
 - **Review Notes** (dán giống nhau cho cả 3 gói):
 
@@ -307,4 +307,4 @@ adb exec-out screencap -p > moon.png
 ```
 
 - Các route có sẵn: `/`, `/tarot`, `/moon`, `/chinese`, `/lucky`, `/sign`, `/match`, `/tarottab`, `/discover`, `/paywall/weekly`, `/paywall/monthly`, `/paywall/annual`.
-- BlueStacks giới hạn chiều cao 1800px, nên ảnh iPad chụp ở 2400x1800 và ảnh Duo ở 2558x1800, rồi phóng lên đúng cỡ.
+- BlueStacks giới hạn chiều cao 1800px, nên ảnh iPad chụp ở 2400x1800, ảnh Duo ở 2558x1800 và ảnh review gói ở 830x1800, rồi phóng lên đúng cỡ.
