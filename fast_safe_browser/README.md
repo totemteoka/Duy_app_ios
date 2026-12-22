@@ -47,7 +47,8 @@ lib/
   models.dart                Bookmark, lịch sử, công cụ tìm kiếm
   services/app_state.dart    lưu bookmark, lịch sử, cài đặt
   services/lock_service.dart khóa mẫu hình + sinh trắc học
-  services/premium_service.dart  thuê bao PRO qua RevenueCat
+  services/premium_service.dart  trạng thái thuê bao PRO
+  services/store_backend.dart    mua gói qua App Store / Google Play
   services/page_tools.dart   JS tìm chữ, trang tối, Reader, tốc độ video
   services/ad_block.dart     danh sách chặn quảng cáo
   screens/                   các màn hình
@@ -69,33 +70,24 @@ Màn PRO tự chọn sẵn gói có dùng thử, hiện nhãn `3-DAY FREE TRIAL`
 Ngay dưới nút mua luôn có dòng giá thật, ví dụ:
 "3-day free trial, then $19.99 per week. Auto-renews until cancelled."
 
-App dùng **RevenueCat** (miễn phí đến 2.500 USD doanh thu/tháng). RevenueCat kiểm tra hóa đơn với
-Apple/Google và cho biết thuê bao còn hạn hay không, nên **không cần server riêng**.
+App mua gói **trực tiếp qua App Store** (StoreKit 2, gói `in_app_purchase`), không qua dịch vụ trung gian
+nào: không cần tài khoản ngoài, không cần khóa API, không cần server. Apple ký và xác minh từng giao dịch
+ngay trên máy; app hỏi `Transaction.currentEntitlements` để biết gói còn hạn, kể cả khi mất mạng.
+Product ID nằm trong `lib/services/store_backend.dart` và phải trùng từng ký tự với App Store Connect.
 
 1. **App Store Connect** → app → *Monetization → Subscriptions*:
    - Tạo **một** nhóm thuê bao `Safe Browser PRO`, thêm 3 gói tự gia hạn ở bảng trên.
      Cả 3 gói phải chung một nhóm, để người dùng đổi gói được và không bị trừ tiền hai lần.
    - Xếp hạng trong nhóm (*Level*): Năm = 1, Tháng = 2, Tuần = 3.
    - Gói Tuần: *Subscription Prices → Introductory Offer → Free → 3 days*, áp dụng cho mọi quốc gia.
-   - Gói Tháng/Năm: thêm dùng thử nếu muốn, app tự hiện đúng.
+     App chỉ hiện "3-DAY FREE TRIAL" với người chưa từng dùng thử (Apple tự kiểm tra).
    - Mỗi gói cần tên hiển thị, mô tả và **ảnh chụp màn PRO** (*Review Information*).
    - Ký *Paid Apps Agreement* (*Business*) nếu chưa ký.
-   - *Users and Access → Integrations → In-App Purchase*: tạo khóa API (file `.p8`) cho RevenueCat.
-   - **Không** tạo In-App Purchase loại Non-Consumable. Nếu trước đây đã tạo gói `lifetime`, đừng gắn nó vào bản này.
 2. **Google Play Console** (khi làm Android): tạo 3 subscription cùng ID, gói tuần thêm *Free trial 3 days*.
-3. **RevenueCat** (app.revenuecat.com):
-   - Tạo project, thêm app iOS (bundle `com.honghoa.safebrowserfree`), tải file `.p8` lên.
-   - *Products*: thêm 3 product ID. *Entitlements*: tạo **`premium`**, gắn cả 3 product.
-   - *Offerings*: offering `default` (đặt là *Current*) với 3 package **Weekly**, **Monthly**, **Annual**.
-     App chỉ hiện 3 loại package này. Package Lifetime hay loại khác sẽ bị bỏ qua.
-   - Lấy *Public API key* (iOS bắt đầu bằng `appl_`, Android bằng `goog_`).
-4. Truyền khóa khi build (không ghi khóa vào code):
-   ```
-   flutter build ipa --dart-define=RC_IOS_KEY=appl_xxxxx
-   flutter build appbundle --dart-define=RC_ANDROID_KEY=goog_xxxxx
-   ```
+   Phần Android đã viết nhưng chưa thử với gói thật.
 
-Chưa có khóa thì app vẫn chạy, màn PRO báo "Subscriptions are not available right now".
+Màn PRO hiện mã lỗi nhỏ khi không tải được gói: `products_not_found` (Product ID sai hoặc gói chưa
+"Ready to Submit"/chưa duyệt), `store_unavailable` (máy bị chặn mua hàng), `timeout` (mạng).
 
 Cờ chỉ dùng khi thử trên máy, **không** dùng khi build lên store:
 - `--dart-define=DEMO_PAYWALL=true`: màn PRO hiện giá mẫu ($19.99/tuần + 3 ngày dùng thử, $49.99/tháng,
@@ -106,7 +98,7 @@ Cờ chỉ dùng khi thử trên máy, **không** dùng khi build lên store:
 
 - **4.2 Minimum Functionality**: mở app là Start Page của app, không phải một trang web. App có
   bookmark, lịch sử, tab, tìm trong trang, Reader view, chế độ máy tính, khóa mẫu hình, chặn quảng cáo.
-- **3.1.1**: nội dung PRO chỉ mở bằng In-App Purchase của Apple (qua RevenueCat), không có link
+- **3.1.1**: nội dung PRO chỉ mở bằng In-App Purchase của Apple (StoreKit), không có link
   thanh toán ngoài app.
 - **3.1.2 Subscriptions** (app đã làm sẵn):
   - Mỗi gói hiện tên, kỳ hạn và giá đầy đủ. Giá phải trả là dòng chữ nổi bật nhất, dùng thử chỉ là phụ.
@@ -119,7 +111,7 @@ Cờ chỉ dùng khi thử trên máy, **không** dùng khi build lên store:
   - *App Information → License Agreement*: dùng EULA chuẩn của Apple (link đã có trong app).
     Thêm dòng "Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
     vào cuối phần mô tả app.
-  - *Privacy Policy URL*: trang phải nhắc tới thuê bao và RevenueCat.
+  - *Privacy Policy URL*: trang phải nhắc tới thuê bao.
   - Mô tả app và ảnh chụp không được ghi giá cứng, và không được hứa "chặn 100% quảng cáo".
 - **App Review Notes** (dán vào ô *Notes* khi gửi duyệt):
   ```
@@ -154,12 +146,11 @@ Ghi chú kỹ thuật:
 3. Mở `ios/Runner.xcworkspace` trong Xcode → *Signing & Capabilities*:
    - Team: tài khoản **hong hoa**, Bundle ID `com.honghoa.safebrowserfree`
    - Thêm capability **In-App Purchase**.
-4. `flutter build ipa --dart-define=RC_IOS_KEY=appl_xxxxx`
+4. `flutter build ipa`
 5. Tải file `build/ios/ipa/*.ipa` lên bằng app **Transporter** (hoặc Xcode → Organizer).
 6. Trong App Store Connect, tạo phiên bản **2.0** (nút ➕ cạnh *iOS App*), chọn build vừa tải, rồi:
    - Thêm ảnh chụp màn hình mới (iPhone 6.9" và iPad 13")
-   - *App Privacy*: khai báo dữ liệu. RevenueCat thu *Purchase History* và mã người dùng ẩn danh
-     (*Identifiers → User ID*), dùng cho *App Functionality*, không dùng để theo dõi.
+   - *App Privacy*: **Data Not Collected** (giao dịch do Apple xử lý, app không gửi dữ liệu đi đâu).
    - *Age Rating*: làm lại bảng câu hỏi (trình duyệt có truy cập web không giới hạn).
    - Gắn 3 gói thuê bao vào phiên bản này khi gửi duyệt lần đầu (mục *In-App Purchases and Subscriptions*).
    - Cập nhật trang Privacy Policy cho đúng với việc có mua hàng.

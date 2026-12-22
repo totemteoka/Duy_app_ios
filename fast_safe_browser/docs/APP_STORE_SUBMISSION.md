@@ -1,7 +1,7 @@
 # Ghi chú nộp App Store — Fast & Safe Internet Browser v2.0.0
 
 - App ID: **1059311247** — Bundle ID: `com.honghoa.safebrowserfree`
-- Version: **2.0.0** — Build: **20** (`pubspec.yaml`: `version: 2.0.0+20`)
+- Version: **2.0.1** — Build: **21** (`pubspec.yaml`: `version: 2.0.1+21`)
 - Bản đang trên store: 1.0 (2016)
 - Email hỗ trợ: honghoa82.ios@gmail.com
 
@@ -67,25 +67,11 @@ Restore Purchases is available on the same screen.
 `store_screenshots/subscription_review/promo_1024.png` (1024x1024).
 Chỉ cần nếu muốn quảng bá gói trên trang App Store.
 
-### 1.5. Cấu hình RevenueCat
+### 1.5. Mua gói trong app
 
-App đọc gói từ RevenueCat, không ghi Product ID trong code.
-
-1. **Project settings → Apps → App Store:**
-   - Bundle ID `com.honghoa.safebrowserfree`.
-   - Tải lên In-App Purchase Key (`.p8`, tạo ở App Store Connect → Users and Access → Integrations → In-App Purchase).
-   - Thêm App-Specific Shared Secret.
-2. **Products:** thêm 3 Product ID ở trên.
-3. **Entitlements:** tạo entitlement tên đúng là **`premium`**, gắn cả 3 sản phẩm.
-4. **Offerings:** tạo offering `default`, đặt **Current**, gồm 3 package:
-   - `$rc_weekly` → `...pro.weekly`
-   - `$rc_monthly` → `...pro.monthly`
-   - `$rc_annual` → `...pro.yearly`
-5. Lấy **Public API key iOS** (bắt đầu `appl_`) để build:
-
-   ```
-   flutter build ios --release --dart-define=RC_IOS_KEY=appl_xxx
-   ```
+App mua gói **trực tiếp qua App Store** (StoreKit 2), không dùng RevenueCat hay dịch vụ nào khác,
+không cần khóa API lúc build. Product ID ghi trong `lib/services/store_backend.dart`, phải trùng
+với bảng 1.2. Chỉ cần 3 gói ở trạng thái Approved (hoặc Ready to Submit khi nộp lần đầu).
 
 ### 1.6. Bản free vs PRO (để ghi trong mô tả)
 
@@ -232,9 +218,8 @@ Thứ tự ảnh:
 ## 4. App Privacy (Data Collection)
 
 Trả lời theo đúng nội dung Privacy Policy:
-- **Data Not Collected.** App lưu mọi thứ trên máy và không có tài khoản.
-- RevenueCat chỉ xử lý mã giao dịch mua hàng ẩn danh.
-  - Nếu muốn khai báo thật chặt: chọn **Purchases → Purchase History**, mục đích **App Functionality**, **Not linked to user**, **No tracking**.
+- **Data Not Collected.** App lưu mọi thứ trên máy, không có tài khoản, và việc mua gói do Apple xử lý
+  (Apple không tính đó là dữ liệu nhà phát triển thu thập).
 - Không dùng quảng cáo và không theo dõi người dùng (**No Tracking**, không cần ATT).
 
 ---
@@ -267,9 +252,8 @@ On iPad the app supports all orientations and shows a desktop-style tab bar.
 ## 6. Thứ tự làm (checklist)
 
 1. [ ] Tạo Subscription Group và 3 gói (mục 1.1, 1.2), gồm giá, intro offer, localization và ảnh review.
-2. [ ] Cấu hình RevenueCat (mục 1.5) và lấy key `appl_...`.
-3. [ ] Trên Mac: `flutter build ios --release --dart-define=RC_IOS_KEY=appl_...`, rồi Xcode → Archive → Upload.
-4. [ ] TestFlight: cài thử, đăng nhập Sandbox Apple ID, mua thử Weekly (trial 3 ngày) và thử Restore.
-5. [ ] Tạo phiên bản **2.0.0** trong tab Distribution. Dán nội dung mục 2, tải ảnh mục 3, khai báo mục 4.
-6. [ ] Ở trang phiên bản, mục **In-App Purchases and Subscriptions**, chọn **cả 3 gói** để gửi duyệt cùng bản build. Gói mới phải nộp cùng một phiên bản app.
-7. [ ] Chọn Build 20, điền App Review Information (mục 5) → **Add for Review → Submit**.
+2. [ ] Trên Mac: `flutter build ios --release`, rồi Xcode → Archive → Upload.
+3. [ ] TestFlight: cài thử, đăng nhập Sandbox Apple ID, mua thử Weekly (trial 3 ngày) và thử Restore.
+4. [ ] Tạo phiên bản **2.0.0** trong tab Distribution. Dán nội dung mục 2, tải ảnh mục 3, khai báo mục 4.
+5. [ ] Ở trang phiên bản, mục **In-App Purchases and Subscriptions**, chọn **cả 3 gói** để gửi duyệt cùng bản build. Gói mới phải nộp cùng một phiên bản app.
+6. [ ] Chọn Build 21, điền App Review Information (mục 5) → **Add for Review → Submit**.

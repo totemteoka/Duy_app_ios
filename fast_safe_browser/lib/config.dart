@@ -13,5 +13,5 @@ class AppConfig {
   /// Điều khoản sử dụng riêng của app (có điều khoản gói thuê bao tự gia hạn).
   static const termsUrl = 'https://telegra.ph/Terms-of-Use--Fast--Safe-Internet-Browser-12-21';
 
-  static const appVersion = '2.0.0';
+  static const appVersion = '2.0.1';
 }
