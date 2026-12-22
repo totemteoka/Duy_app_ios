@@ -18,7 +18,7 @@ class AppConfig {
   /// Email hỗ trợ. TODO: thay bằng email thật của tài khoản Nice People.
   static const supportEmail = 'nicepeople.studio@gmail.com';
 
-  static const appVersion = '2.0.0';
+  static const appVersion = '2.0.1';
 
   static const manageSubscriptionsUrl = 'https://apps.apple.com/account/subscriptions';
   static const reviewUrl = 'https://apps.apple.com/app/id$appStoreId?action=write-review';

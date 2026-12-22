@@ -2,7 +2,7 @@
 
 - App ID: **952171239**. Bundle ID: `com.nicepeople.smarthoro`.
 - App đã chuyển sang tài khoản developer mới và vẫn giữ bundle cũ. Vì vậy đây là **bản cập nhật** (tạo phiên bản mới trên app cũ), không phải app mới.
-- Version **2.0.0**, Build **20** (`pubspec.yaml`: `version: 2.0.0+20`). Nếu tài khoản mới báo build 20 đã có, tăng số sau dấu `+`.
+- Version **2.0.1**, Build **21** (`pubspec.yaml`: `version: 2.0.1+21`). Bản 2.0.0 đã lên store; 2.0.1 sửa lỗi màn PRO quay mãi.
 - Thiết bị: iPhone, iPad và iPhone Duo (`TARGETED_DEVICE_FAMILY = 1,2`), xoay được mọi chiều. Màn lớn có thanh điều hướng bên trái và bố cục 2 cột.
 - Email hỗ trợ: nicepeople.studio@gmail.com
 
@@ -69,29 +69,22 @@ No account or login is required. Restore Purchases is available on the same scre
 
 `store_screenshots/subscription_review/promo_1024.png` (1024x1024). Chỉ cần nếu muốn quảng bá gói trên trang App Store.
 
-### 1.5. Cấu hình RevenueCat (trên tài khoản mới)
+### 1.5. Mua gói trong app
 
-App đọc gói từ RevenueCat, không ghi Product ID trong code.
+App mua gói **trực tiếp qua App Store** (StoreKit 2), không dùng RevenueCat hay dịch vụ nào khác,
+không cần khóa API lúc build. Product ID ghi trong `lib/services/store_backend.dart`, phải trùng
+với bảng 1.2. Chỉ cần 3 gói ở trạng thái Approved (hoặc Ready to Submit khi nộp lần đầu).
 
-1. **Project settings → Apps → App Store:**
-   - Bundle ID `com.nicepeople.smarthoro`.
-   - Tải lên In-App Purchase Key (`.p8`). Tạo ở App Store Connect của **tài khoản mới** → Users and Access → Integrations → In-App Purchase.
-   - Thêm App-Specific Shared Secret.
-2. **Products:** thêm 3 Product ID ở trên.
-3. **Entitlements:** tạo entitlement tên đúng là **`premium`** và gắn cả 3 sản phẩm.
-4. **Offerings:** tạo offering `default`, đặt làm **Current**, gồm 3 package:
-   - `$rc_weekly` → `...pro.weekly`
-   - `$rc_monthly` → `...pro.monthly`
-   - `$rc_annual` → `...pro.yearly`
-5. Lấy **Public API key iOS** (bắt đầu bằng `appl_`) để build:
+```
+flutter pub get
+# Không cần CocoaPods: mọi plugin dùng Swift Package Manager. Đừng chạy pod install.
+flutter build ipa --release
+```
 
-   ```
-   flutter pub get
-   # Không cần CocoaPods: mọi plugin dùng Swift Package Manager. Đừng chạy pod install.
-   flutter build ipa --release --dart-define=RC_IOS_KEY=appl_xxx
-   ```
+Không truyền `DEMO_PAYWALL`, `FAKE_PREMIUM` hay `SHOT` khi build bản phát hành. Các cờ này chỉ chạy trong bản debug.
 
-   Không truyền `DEMO_PAYWALL`, `FAKE_PREMIUM` hay `SHOT` khi build bản phát hành. Các cờ này chỉ chạy trong bản debug.
+Màn PRO hiện mã lỗi nhỏ khi không tải được gói: `products_not_found` (Product ID sai hoặc gói chưa
+duyệt), `store_unavailable` (máy bị chặn mua hàng), `timeout` (mạng).
 
 ### 1.6. Bản free và PRO (để ghi trong mô tả)
 
@@ -250,8 +243,7 @@ Thứ tự ảnh:
 
 Trả lời theo đúng nội dung Privacy Policy:
 - **Data Not Collected.** Hồ sơ, ngày sinh và người thân chỉ lưu trên máy. App không có tài khoản.
-- RevenueCat chỉ xử lý mã giao dịch mua hàng ẩn danh.
-  - Nếu muốn khai báo thật chặt: chọn **Purchases → Purchase History**, mục đích **App Functionality**, **Not linked to user**, **No tracking**.
+- Việc mua gói do Apple xử lý; app không gửi dữ liệu mua hàng đi đâu.
 - Không dùng quảng cáo và không theo dõi người dùng (**No Tracking**, không cần ATT).
 
 ---
@@ -286,12 +278,11 @@ On iPad and large screens the app shows a side navigation bar and a two-column l
 ## 6. Thứ tự làm (checklist)
 
 1. [ ] Tạo Subscription Group và 3 gói (mục 1.1, 1.2), gồm giá, intro offer, localization và ảnh review.
-2. [ ] Cấu hình RevenueCat trên tài khoản mới (mục 1.5) và lấy key `appl_...`.
-3. [ ] Trên Mac: `flutter build ipa --release --dart-define=RC_IOS_KEY=appl_...`, rồi Xcode → Archive → Upload.
-4. [ ] TestFlight: cài thử trên iPhone và iPad, đăng nhập Sandbox Apple ID, mua thử Weekly (trial 3 ngày) và thử Restore.
-5. [ ] Tạo phiên bản **2.0.0** trong tab Distribution. Dán nội dung mục 2, tải ảnh mục 3, khai báo mục 4.
-6. [ ] Ở trang phiên bản, mục **In-App Purchases and Subscriptions**, chọn **cả 3 gói** để gửi duyệt cùng bản build. Gói mới phải nộp cùng một phiên bản app.
-7. [ ] Chọn Build 20, điền App Review Information (mục 5) → **Add for Review → Submit**.
+2. [ ] Trên Mac: `flutter build ipa --release`, rồi Xcode → Archive → Upload.
+3. [ ] TestFlight: cài thử trên iPhone và iPad, đăng nhập Sandbox Apple ID, mua thử Weekly (trial 3 ngày) và thử Restore.
+4. [ ] Tạo phiên bản **2.0.0** trong tab Distribution. Dán nội dung mục 2, tải ảnh mục 3, khai báo mục 4.
+5. [ ] Ở trang phiên bản, mục **In-App Purchases and Subscriptions**, chọn **cả 3 gói** để gửi duyệt cùng bản build. Gói mới phải nộp cùng một phiên bản app.
+6. [ ] Chọn Build 21, điền App Review Information (mục 5) → **Add for Review → Submit**.
 
 ---
 

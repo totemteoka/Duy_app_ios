@@ -74,7 +74,7 @@ Thêm kiểu trải bài Tarot mới: thêm một `TarotSpread(...)` vào `tarot
 2. **Bản đồ sao cá nhân** gồm cung Mọc (Rising) và Big Three: cần giờ sinh (app đã có) và nơi sinh (cần thêm danh sách thành phố).
 3. **Hỏi chiêm tinh AI**: chat trả lời câu hỏi theo cung và lá bài, chỉ dành cho PRO. Tính năng này cần server riêng nên có chi phí.
 4. **Nội dung tải từ server** (remote config): đổi nội dung, chạy sự kiện như Trăng tròn hay Thủy nghịch mà không cần nộp bản mới.
-5. **Thử nghiệm paywall**: dùng RevenueCat Experiments để thử giá hoặc kiểu paywall khác nhau.
+5. **Thử nghiệm paywall**: thử giá khác nhau bằng tính năng Price Experiments / Offer Codes của App Store Connect.
 6. **Thêm ngôn ngữ**: Tây Ban Nha, Bồ Đào Nha, Pháp. Nội dung JSON dễ dịch theo từng file.
 7. **Nhật ký cảm xúc theo trăng**: ghi chú mỗi ngày, xem lại theo chu kỳ trăng. Tính năng này tăng thời gian dùng app.
 8. **Chia sẻ thẻ ảnh** tử vi hoặc lá bài để quảng bá tự nhiên.

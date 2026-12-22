@@ -16,7 +16,7 @@ You may enter your name, date of birth and the names and birthdays of people you
 All horoscopes, compatibility reports and numerology readings are generated on your device. The App does not need an account and does not send your profile to us.
 
 3. Purchases and subscriptions
-Subscriptions are processed by Apple through the App Store. We never receive your payment card details. We use RevenueCat, a subscription management service, to check whether your subscription is active. RevenueCat receives an anonymous app user ID and your purchase receipts from Apple. See RevenueCat's privacy policy at https://www.revenuecat.com/privacy
+Subscriptions are processed by Apple through the App Store. We never receive your payment card details. To check whether your subscription is active, the app asks the App Store directly on your device. Your purchase information is not sent to us or to any third party.
 
 4. Advertising and tracking
 The App does not show third-party ads and does not track you across apps or websites owned by other companies.

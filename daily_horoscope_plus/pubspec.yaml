@@ -3,8 +3,8 @@ description: "Daily Horoscope Plus - personalized daily horoscope, compatibility
 publish_to: 'none'
 
 # version: <tên phiên bản>+<số build>
-# Bản trên App Store đang là 1.6.2 nên bản mới phải lớn hơn.
-version: 2.0.0+20
+# Bản trên App Store đang là 2.0.0 nên bản mới phải lớn hơn.
+version: 2.0.1+21
 
 environment:
   sdk: ^3.14.3
@@ -16,12 +16,14 @@ dependencies:
   cupertino_icons: ^1.0.8
   provider: ^6.1.2
   shared_preferences: ^2.3.2
-  purchases_flutter: ^12.5.0
   url_launcher: ^6.3.0
   share_plus: ^13.3.1
   flutter_local_notifications: ^23.2.0
   timezone: ^0.11.2
   flutter_timezone: ^5.1.1
+  in_app_purchase: ^3.3.2
+  in_app_purchase_storekit: ^0.4.17+1
+  in_app_purchase_android: ^0.5.5
 
 dev_dependencies:
   flutter_test:

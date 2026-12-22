@@ -1,11 +1,11 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../config.dart';
 import '../services/premium_service.dart';
+import '../services/store_backend.dart';
 import '../theme.dart';
 
 Future<void> openPaywall(BuildContext context, {String? reason}) => Navigator.push(
@@ -24,85 +24,42 @@ class PaywallScreen extends StatefulWidget {
   State<PaywallScreen> createState() => _PaywallScreenState();
 }
 
-/// Một gói thuê bao hiển thị trên màn PRO (lấy từ RevenueCat, hoặc dữ liệu demo).
-class _Plan {
-  const _Plan({
-    required this.type,
-    required this.price,
-    required this.priceString,
-    this.trialDays = 0,
-    this.package,
-  });
-
-  final PackageType type;
-  final double price;
-  final String priceString;
-  final int trialDays;
-  final Package? package;
-
+extension on SubPlan {
   bool get hasTrial => trialDays > 0;
 
-  String get title => switch (type) {
-        PackageType.weekly => 'Weekly',
-        PackageType.monthly => 'Monthly',
-        _ => 'Yearly',
+  String get title => switch (period) {
+        PlanPeriod.weekly => 'Weekly',
+        PlanPeriod.monthly => 'Monthly',
+        PlanPeriod.yearly => 'Yearly',
       };
 
-  String get unit => switch (type) {
-        PackageType.weekly => 'week',
-        PackageType.monthly => 'month',
-        _ => 'year',
+  String get unit => switch (period) {
+        PlanPeriod.weekly => 'week',
+        PlanPeriod.monthly => 'month',
+        PlanPeriod.yearly => 'year',
       };
 
   /// Giá quy ra một tuần, để tính % tiết kiệm.
-  double get perWeek => switch (type) {
-        PackageType.weekly => price,
-        PackageType.monthly => price * 12 / 52,
-        _ => price / 52,
+  double get perWeek => switch (period) {
+        PlanPeriod.weekly => price,
+        PlanPeriod.monthly => price * 12 / 52,
+        PlanPeriod.yearly => price / 52,
       };
-
-  static int _days(PeriodUnit u, int n) => switch (u) {
-        PeriodUnit.day => n,
-        PeriodUnit.week => n * 7,
-        PeriodUnit.month => n * 30,
-        PeriodUnit.year => n * 365,
-        _ => n,
-      };
-
-  static _Plan? fromPackage(Package k) {
-    const allowed = [PackageType.weekly, PackageType.monthly, PackageType.annual];
-    if (!allowed.contains(k.packageType)) return null; // Chỉ bán thuê bao, không bán mua đứt.
-    final p = k.storeProduct;
-    var trial = 0;
-    final intro = p.introductoryPrice;
-    if (intro != null && intro.price == 0) {
-      trial = _days(intro.periodUnit, intro.periodNumberOfUnits);
-    } else {
-      final free = p.defaultOption?.freePhase?.billingPeriod; // Google Play
-      if (free != null) trial = _days(free.unit, free.value);
-    }
-    return _Plan(
-      type: k.packageType,
-      price: p.price,
-      priceString: p.priceString,
-      trialDays: trial,
-      package: k,
-    );
-  }
-
-  /// Dữ liệu mẫu để xem giao diện khi chưa nối RevenueCat (chỉ bản debug).
-  static const demo = [
-    _Plan(type: PackageType.weekly, price: 16.99, priceString: r'$16.99', trialDays: 3),
-    _Plan(type: PackageType.monthly, price: 44.99, priceString: r'$44.99'),
-    _Plan(type: PackageType.annual, price: 159.99, priceString: r'$159.99'),
-  ];
 }
+
+/// Dữ liệu mẫu để xem giao diện khi không có cửa hàng (chỉ bản debug).
+const _demoPlans = [
+  SubPlan(
+      id: 'w', period: PlanPeriod.weekly, price: 16.99, priceString: r'$16.99', trialDays: 3),
+  SubPlan(id: 'm', period: PlanPeriod.monthly, price: 44.99, priceString: r'$44.99'),
+  SubPlan(id: 'y', period: PlanPeriod.yearly, price: 159.99, priceString: r'$159.99'),
+];
 
 class _PaywallScreenState extends State<PaywallScreen> {
   /// Xem thử màn PRO với giá mẫu: flutter run --dart-define=DEMO_PAYWALL=true
   static const _demo = bool.fromEnvironment('DEMO_PAYWALL') && !kReleaseMode;
 
-  _Plan? _selected;
+  SubPlan? _selected;
 
   static const _features = [
     (Icons.style, 'Unlimited tarot readings', 'Love, career, past-present-future and yes/no spreads'),
@@ -120,34 +77,21 @@ class _PaywallScreenState extends State<PaywallScreen> {
   void initState() {
     super.initState();
     final p = context.read<PremiumService>();
-    if (p.offering == null) p.loadOfferings();
+    if (p.plans.isEmpty) p.loadPlans();
   }
 
-  List<_Plan> _plans(PremiumService p) {
-    if (_demo) return _Plan.demo;
-    final list = [
-      for (final k in p.offering?.availablePackages ?? const <Package>[])
-        if (_Plan.fromPackage(k) case final plan?) plan,
-    ];
-    int rank(_Plan k) => switch (k.type) {
-          PackageType.weekly => 0,
-          PackageType.monthly => 1,
-          _ => 2,
-        };
-    list.sort((a, b) => rank(a).compareTo(rank(b)));
-    return list;
-  }
+  List<SubPlan> _plans(PremiumService p) => _demo ? _demoPlans : p.plans;
 
   /// % tiết kiệm so với gói tuần.
-  int? _saving(_Plan k, List<_Plan> all) {
-    final weekly = all.where((p) => p.type == PackageType.weekly).firstOrNull;
-    if (weekly == null || k.type == PackageType.weekly || weekly.price <= 0) return null;
+  int? _saving(SubPlan k, List<SubPlan> all) {
+    final weekly = all.where((p) => p.period == PlanPeriod.weekly).firstOrNull;
+    if (weekly == null || k.period == PlanPeriod.weekly || weekly.price <= 0) return null;
     final pct = ((1 - k.perWeek / weekly.perWeek) * 100).round();
     return pct >= 5 ? pct : null;
   }
 
   /// Dòng nói rõ sẽ bị trừ tiền thế nào (Apple yêu cầu giá phải rõ ràng nhất).
-  String _billingLine(_Plan k) => k.hasTrial
+  String _billingLine(SubPlan k) => k.hasTrial
       ? '${k.trialDays}-day free trial, then ${k.priceString} per ${k.unit}. '
           'Auto-renews until cancelled.'
       : '${k.priceString} per ${k.unit}. Auto-renews until cancelled.';
@@ -155,12 +99,12 @@ class _PaywallScreenState extends State<PaywallScreen> {
   Future<void> _buy(PremiumService p) async {
     final plan = _selected;
     if (plan == null) return;
-    if (plan.package == null) {
+    if (plan.product == null) {
       ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Demo prices only – purchases are disabled.')));
       return;
     }
-    final error = await p.buy(plan.package!);
+    final error = await p.buy(plan);
     if (!mounted) return;
     if (error != null) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(error)));
@@ -180,12 +124,13 @@ class _PaywallScreenState extends State<PaywallScreen> {
   Widget build(BuildContext context) {
     final p = context.watch<PremiumService>();
     final plans = _plans(p);
-    if (_selected == null || !plans.contains(_selected)) {
-      // Mặc định chọn gói có dùng thử miễn phí.
-      _selected = plans.where((k) => k.type.name == widget.initialPlan).firstOrNull ??
-          plans.where((k) => k.hasTrial).firstOrNull ??
-          plans.firstOrNull;
-    }
+    // So theo loại gói: danh sách được tạo lại mỗi lần build nên không so theo đối tượng được.
+    // Mặc định chọn gói có dùng thử miễn phí.
+    final initial = widget.initialPlan == 'annual' ? 'yearly' : widget.initialPlan;
+    _selected = plans.where((k) => k.period == _selected?.period).firstOrNull ??
+        plans.where((k) => k.period.name == initial).firstOrNull ??
+        plans.where((k) => k.hasTrial).firstOrNull ??
+        plans.firstOrNull;
     final sel = _selected;
     final canBuy = !p.isPremium && plans.isNotEmpty && sel != null;
 
@@ -232,10 +177,33 @@ class _PaywallScreenState extends State<PaywallScreen> {
                         const SizedBox(height: 18),
                         if (p.isPremium)
                           const _Note('You are a PRO member. Thank you!')
-                        else if (!p.configured && !_demo)
-                          const _Note('Subscriptions are not available right now. Please try again later.')
-                        else if (plans.isEmpty)
+                        else if (plans.isEmpty && p.loadingPlans)
                           const Center(child: CircularProgressIndicator(color: Colors.white))
+                        else if (plans.isEmpty) ...[
+                          _Note(p.lastError == 'store_unavailable'
+                              ? (defaultTargetPlatform == TargetPlatform.iOS
+                                  ? 'Purchases are turned off on this device. Check Screen Time › '
+                                      'Content & Privacy Restrictions › iTunes & App Store Purchases.'
+                                  : 'Google Play purchases are not available on this device.')
+                              : 'Could not load subscription plans. '
+                                  'Please check your connection and try again.'),
+                          Center(
+                            child: OutlinedButton(
+                              style: OutlinedButton.styleFrom(
+                                  foregroundColor: Colors.white,
+                                  side: const BorderSide(color: Colors.white54)),
+                              onPressed: p.loadPlans,
+                              child: const Text('Try Again'),
+                            ),
+                          ),
+                          if (p.lastError != null)
+                            Padding(
+                              padding: const EdgeInsets.only(top: 8),
+                              child: Text('Code: ${p.lastError}',
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(color: Colors.white38, fontSize: 11)),
+                            ),
+                        ]
                         else
                           for (final k in plans) _planTile(k, _saving(k, plans)),
                         const SizedBox(height: 16),
@@ -328,7 +296,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
     );
   }
 
-  Widget _planTile(_Plan k, int? saving) {
+  Widget _planTile(SubPlan k, int? saving) {
     final selected = identical(k, _selected);
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
