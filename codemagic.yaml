@@ -1,0 +1,35 @@
+# Build iOS trên máy Mac đám mây của Codemagic, bấm chạy từ web nên dùng Windows cũng được.
+# Codemagic chỉ đọc file này ở thư mục gốc của repo; mỗi app là một workflow.
+# Cách chuẩn bị tài khoản: ipig_eat_coin/docs/TESTFLIGHT.md
+workflows:
+  ipig-testflight:
+    name: iPig (TestFlight)
+    working_directory: ipig_eat_coin
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: asc_key
+    environment:
+      flutter: 3.50.3
+      xcode: latest
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.nicepeople.voicechanger
+    scripts:
+      - name: Cài thư viện
+        script: flutter pub get
+      - name: Dùng chứng chỉ ký app
+        script: xcode-project use-profiles
+      - name: Build IPA
+        script: |
+          # Bản tải lên từ Mac là 20, nên các bản của Codemagic đi từ 21 trở lên.
+          flutter build ipa --release \
+            --build-number=$((20 + PROJECT_BUILD_NUMBER)) \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - ipig_eat_coin/build/ios/ipa/*.ipa
+    publishing:
+      # Chỉ tải lên TestFlight cho người thử nội bộ, không gửi Apple duyệt beta.
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
