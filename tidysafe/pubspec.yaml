@@ -1,0 +1,47 @@
+name: tidysafe
+description: "TidySafe - free up iPhone storage and lock private photos away."
+publish_to: 'none'
+
+# version: <tên phiên bản>+<số build>
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.14.0
+  cupertino_icons: ^1.0.8
+  provider: ^6.1.6
+  shared_preferences: ^2.5.6
+  url_launcher: ^6.3.3
+  flutter_local_notifications: ^23.2.0
+  timezone: ^0.11.2
+  flutter_timezone: ^5.1.1
+  in_app_purchase: ^3.3.2
+  in_app_purchase_storekit: ^0.4.17+1
+  in_app_purchase_android: ^0.5.5
+  local_auth: ^3.0.4
+  share_plus: ^13.3.1
+  path_provider: ^2.1.7
+  crypto: ^3.0.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+
+flutter_launcher_icons:
+  android: true
+  adaptive_icon_background: "tool/icon_back.png"
+  adaptive_icon_foreground: "assets/images/logo.png"
+  ios: true
+  image_path: "assets/images/app_icon.png"
+  remove_alpha_ios: true

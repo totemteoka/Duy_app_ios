@@ -33,3 +33,35 @@ workflows:
       app_store_connect:
         auth: integration
         submit_to_testflight: false
+
+  tidysafe-testflight:
+    name: TidySafe (TestFlight)
+    working_directory: tidysafe
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: asc_key
+    environment:
+      flutter: 3.50.3
+      xcode: latest
+      # Cần hai profile App Store: cho app và cho com.honghoa.tidysafe.widget.
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.honghoa.tidysafe
+    scripts:
+      - name: Cài thư viện
+        script: flutter pub get
+      - name: Dùng chứng chỉ ký app
+        script: xcode-project use-profiles
+      - name: Build IPA
+        script: |
+          flutter build ipa --release \
+            --build-number=$((1 + PROJECT_BUILD_NUMBER)) \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - tidysafe/build/ios/ipa/*.ipa
+    publishing:
+      # Chỉ tải lên TestFlight cho người thử nội bộ, không gửi Apple duyệt beta.
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
