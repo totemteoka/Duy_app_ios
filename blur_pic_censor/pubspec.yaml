@@ -4,7 +4,7 @@ publish_to: 'none'
 
 # version: <tên phiên bản>+<số build>
 # Bản trên App Store đang là 1.0 (2015) nên bản mới phải lớn hơn.
-version: 2.0.0+20
+version: 2.0.0+21
 
 environment:
   sdk: ^3.14.3

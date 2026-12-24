@@ -3,6 +3,7 @@
 import 'dart:io';
 import 'dart:ui';
 
+import 'package:blur_pic_censor/widgets/art_picture.dart';
 import 'package:blur_pic_censor/beauty/beauty_state.dart';
 import 'package:blur_pic_censor/camera/booth.dart';
 import 'package:blur_pic_censor/camera/camera_feed.dart';
@@ -56,6 +57,24 @@ void main() {
           photo.dispose();
         });
   }
+
+  testWidgets('tranh minh họa chỉ vẽ một lần', (t) async {
+    var drawn = 0;
+    Widget page(Key k) => Directionality(
+        textDirection: TextDirection.ltr,
+        child: Center(key: k, child: SizedBox(width: 50, height: 60, child: ArtPicture('thử một lần', (c, s) {
+          drawn++;
+          c.drawPaint(Paint()..color = const Color(0xFF00FF00));
+        }, radius: 8, shade: true))));
+    await t.pumpWidget(page(const Key('a')));
+    await t.pump();
+    await t.pump();
+    expect(t.widget<RawImage>(find.byType(RawImage)).image, isNotNull);
+    await t.pumpWidget(page(const Key('b')));
+    await t.pump();
+    expect(t.widget<RawImage>(find.byType(RawImage)).image, isNotNull);
+    expect(drawn, 1);
+  });
 
   test('writes a looping video', () async {
         final photo = await Photo.open('$_dir/sample_solo.jpg');

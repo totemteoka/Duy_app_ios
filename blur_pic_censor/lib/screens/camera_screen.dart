@@ -17,6 +17,7 @@ import '../engine/photo.dart';
 import '../services/premium_service.dart';
 import '../theme.dart';
 import '../widgets/art.dart';
+import '../widgets/art_picture.dart';
 import '../widgets/effect_panel.dart';
 import '../widgets/tiles.dart';
 import 'beauty_screen.dart';
@@ -548,7 +549,7 @@ class CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver 
                 ChoiceTile(label: 'Original', selected: edit.look == null, onTap: () => setState(() => edit = const FaceEdit()), child: none),
                 for (final l in beautyLooks)
                   ChoiceTile(label: l.name, selected: edit.look == l, locked: !l.free && !pro, onTap: () => setState(() => edit = FaceEdit(look: l)),
-                      child: CustomPaint(painter: ArtPainter((c, s) => lookArt(l, c, s)))),
+                      child: ArtPicture('look ${l.name}', (c, s) => lookArt(l, c, s))),
               ],
             _Panel.filters => [
                 ChoiceTile(label: 'Original', selected: grade.filter == null, onTap: () => setState(() => grade = const PhotoLook()), child: none),
@@ -561,7 +562,7 @@ class CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver 
                     child: const Icon(Icons.crop_portrait, color: AppColors.muted)),
                 for (final b in BoothFrame.values)
                   ChoiceTile(label: b.label, selected: booth == b, locked: !pro, onTap: () => setState(() => booth = b),
-                      child: CustomPaint(painter: ArtPainter((c, s) => boothArt(b, c, s)))),
+                      child: ArtPicture('booth ${b.name}', (c, s) => boothArt(b, c, s))),
               ],
           }),
         ),

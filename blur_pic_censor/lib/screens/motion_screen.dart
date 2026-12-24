@@ -14,6 +14,7 @@ import '../motion/particles.dart';
 import '../services/premium_service.dart';
 import '../theme.dart';
 import '../widgets/art.dart';
+import '../widgets/art_picture.dart';
 import '../widgets/effect_panel.dart';
 import '../widgets/tiles.dart';
 import 'export_sheet.dart' show sharePhotos;
@@ -278,7 +279,7 @@ class MotionScreenState extends State<MotionScreen> with SingleTickerProviderSta
                         onTap: () => change(look.withFx(f)),
                         child: f == MotionFx.none
                             ? const Icon(Icons.block, color: AppColors.muted)
-                            : CustomPaint(painter: ArtPainter((c, z) => fxArt(f, c, z))),
+                            : ArtPicture('fx ${f.name}', (c, z) => fxArt(f, c, z)),
                       ),
                   ]),
                 ),

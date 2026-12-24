@@ -14,6 +14,7 @@ import '../services/premium_service.dart';
 import '../services/vision.dart';
 import '../theme.dart';
 import '../widgets/art.dart';
+import '../widgets/art_picture.dart';
 import 'batch_screen.dart';
 import 'beauty_screen.dart';
 import 'camera_screen.dart';
@@ -226,21 +227,22 @@ class _HomeScreenState extends State<HomeScreen> {
           alignment: MediaQuery.sizeOf(context).width >= 600 ? const Alignment(0, -0.3) : Alignment.topCenter,
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 720),
-            child: ListView(shrinkWrap: true, padding: const EdgeInsets.fromLTRB(20, 8, 20, 24), children: [
+            // Dựng sẵn cả trang: tranh được vẽ xong ngay sau khi mở app, không đợi cuộn tới mới vẽ.
+            child: ListView(shrinkWrap: true, scrollCacheExtent: const ScrollCacheExtent.pixels(3000), padding: const EdgeInsets.fromLTRB(20, 8, 20, 24), children: [
               _hero(),
               const SizedBox(height: 14),
               const _Heading('One-tap looks'),
               _strip(150, [
                 for (final l in beautyLooks)
-                  _ArtCard(112, l.name, () => _beauty(look: l), painter: ArtPainter((c, s) => lookArt(l, c, s)), locked: !l.free && !pro),
+                  _ArtCard(112, l.name, () => _beauty(look: l), draw: (c, s) => lookArt(l, c, s), locked: !l.free && !pro),
               ]),
               const _Heading('Beauty videos'),
               _strip(150, [
-                _ArtCard(164, 'Retouch a video', () => _video((p) => ClipScreen(path: p)), painter: ArtPainter((c, s) => clipArt('Fresh', false, c, s))),
-                _ArtCard(164, 'Record with a look', () => _record('Fresh'), painter: ArtPainter((c, s) => clipArt('Natural', true, c, s))),
+                _ArtCard(164, 'Retouch a video', () => _video((p) => ClipScreen(path: p)), draw: (c, s) => clipArt('Fresh', false, c, s)),
+                _ArtCard(164, 'Record with a look', () => _record('Fresh'), draw: (c, s) => clipArt('Natural', true, c, s)),
                 for (final l in const ['Seoul', 'Glam'])
                   _ArtCard(112, '$l video', () => _video((p) => ClipScreen(path: p, look: beautyLooks.firstWhere((x) => x.name == l))),
-                      painter: ArtPainter((c, s) => clipArt(l, false, c, s)), locked: !pro),
+                      draw: (c, s) => clipArt(l, false, c, s), locked: !pro),
               ]),
               const _Heading('Live photos'),
               _strip(150, [
@@ -248,20 +250,20 @@ class _HomeScreenState extends State<HomeScreen> {
                   ('Sweet smile', MotionFx.none, .10), ('Alive', MotionFx.none, .05), ('Glitter', MotionFx.sparkles, .05), ('In love', MotionFx.hearts, .10), //
                   ('Breeze', MotionFx.petals, .07), ('City night', MotionFx.bokeh, .05), ('Winter', MotionFx.snow, .05),
                 ])
-                  _ArtCard(124, mood, () => _motion(mood), painter: ArtPainter((c, s) => motionArt(fx, tilt, c, s)),
+                  _ArtCard(124, mood, () => _motion(mood), draw: (c, s) => motionArt(fx, tilt, c, s),
                       locked: !pro && !moods.firstWhere((m) => m.name == mood).free),
               ]),
               const _Heading('Background & people'),
               _strip(150, [
-                _ArtCard(164, 'Change background', () => _scene(SceneTab.background), painter: const ArtPainter(swapArt)),
-                _ArtCard(164, 'Remove people', () => _scene(SceneTab.remove), painter: const ArtPainter(removeArt), locked: !pro),
-                _ArtCard(164, 'Add a person', () => _scene(SceneTab.add), painter: const ArtPainter(addArt), locked: !pro),
-                _ArtCard(164, 'Portrait blur', () => _beauty(tab: BeautyTab.adjust), painter: const ArtPainter(studioArt)),
+                _ArtCard(164, 'Change background', () => _scene(SceneTab.background), draw: swapArt),
+                _ArtCard(164, 'Remove people', () => _scene(SceneTab.remove), draw: removeArt, locked: !pro),
+                _ArtCard(164, 'Add a person', () => _scene(SceneTab.add), draw: addArt, locked: !pro),
+                _ArtCard(164, 'Portrait blur', () => _beauty(tab: BeautyTab.adjust), draw: studioArt),
               ]),
               const _Heading('Filters'),
               _strip(124, [
                 for (final f in photoFilters)
-                  _ArtCard(98, f.name, () => _beauty(tab: BeautyTab.filters, filter: f), image: _filterPics[f.name], locked: !f.free && !pro),
+                  _ArtCard(98, f.name, () => _beauty(tab: BeautyTab.filters, filter: f), draw: _filterDraw(_filterPics[f.name]), locked: !f.free && !pro),
               ]),
               const _Heading('Retouch'),
               ..._grid(retouch),
@@ -284,6 +286,9 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
   }
+
+  static void Function(Canvas, Size)? _filterDraw(ui.Image? i) =>
+      i == null ? null : (c, s) => paintImage(canvas: c, rect: Offset.zero & s, image: i, fit: BoxFit.cover, filterQuality: FilterQuality.medium);
 
   /// Hàng cuộn ngang, tràn ra sát mép màn hình.
   Widget _strip(double height, List<Widget> cards) => SizedBox(
@@ -317,7 +322,7 @@ class _HomeScreenState extends State<HomeScreen> {
             SizedBox(
               height: 190,
               child: Stack(fit: StackFit.expand, children: [
-                const RepaintBoundary(child: CustomPaint(painter: ArtPainter(heroArt))),
+                const ArtPicture('hero', heroArt),
                 for (final (side, label) in const [(Alignment.topLeft, 'Before'), (Alignment.topRight, 'After')])
                   Align(
                     alignment: side,
@@ -379,12 +384,11 @@ class _Heading extends StatelessWidget {
 
 /// Thẻ có hình minh họa, tên nằm trên hình.
 class _ArtCard extends StatelessWidget {
-  const _ArtCard(this.width, this.label, this.onTap, {this.painter, this.image, this.locked = false});
+  const _ArtCard(this.width, this.label, this.onTap, {this.draw, this.locked = false});
   final double width;
   final String label;
   final VoidCallback onTap;
-  final CustomPainter? painter;
-  final ui.Image? image;
+  final void Function(Canvas c, Size s)? draw;
   final bool locked;
 
   @override
@@ -396,16 +400,10 @@ class _ArtCard extends StatelessWidget {
           onTap: onTap,
           child: Container(
             width: width,
-            clipBehavior: Clip.antiAlias,
-            decoration: BoxDecoration(color: AppColors.card, borderRadius: BorderRadius.circular(18)),
+            // Có hình rồi thì nền không cần vẽ nữa, và tránh viền sáng ở góc bo.
+            decoration: BoxDecoration(color: draw == null ? AppColors.card : null, borderRadius: BorderRadius.circular(18)),
             child: Stack(fit: StackFit.expand, children: [
-              if (painter != null) RepaintBoundary(child: CustomPaint(painter: painter)),
-              if (image != null) RawImage(image: image, fit: BoxFit.cover),
-              const DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(begin: Alignment(0, .2), end: Alignment.bottomCenter, colors: [Colors.transparent, Colors.black87]),
-                ),
-              ),
+              if (draw != null) ArtPicture('card $label', draw!, radius: 18, shade: true),
               Positioned(
                 left: 10,
                 right: 8,
