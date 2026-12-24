@@ -1,0 +1,36 @@
+# Build iOS trên máy Mac đám mây của Codemagic (máy Windows không build được iOS).
+# Cần chuẩn bị trên codemagic.io:
+#  1. Teams › Integrations › App Store Connect: thêm API key (tạo ở App Store Connect ›
+#     Users and Access › Integrations › App Store Connect API, quyền App Manager), đặt tên "asc_key".
+workflows:
+  ios-release:
+    name: iOS release (TestFlight)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: asc_key
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.honghoa.blurcensor
+    scripts:
+      - name: Cài thư viện
+        script: flutter pub get
+      - name: Dùng chứng chỉ ký app
+        script: xcode-project use-profiles
+      - name: Build IPA
+        script: |
+          # Số build tăng dần theo lần build trên App Store Connect
+          BUILD=$(($(app-store-connect get-latest-app-store-build-number "$APP_STORE_APPLE_ID" 2>/dev/null || echo 19) + 1))
+          flutter build ipa --release \
+            --build-number=$BUILD \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
