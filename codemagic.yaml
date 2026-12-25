@@ -65,3 +65,49 @@ workflows:
       app_store_connect:
         auth: integration
         submit_to_testflight: false
+
+  sunny-reel-testflight:
+    name: Sunny Reel (TestFlight)
+    working_directory: sunny_reel
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: asc_key
+    environment:
+      flutter: 3.50.3
+      xcode: latest
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.honghoa.sunnyreel
+    scripts:
+      - name: Cài thư viện
+        script: flutter pub get
+      - name: Dùng chứng chỉ ký app
+        script: xcode-project use-profiles
+      - name: Build IPA
+        script: |
+          flutter build ipa --release \
+            --build-number=$((1 + PROJECT_BUILD_NUMBER)) \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - sunny_reel/build/ios/ipa/*.ipa
+    publishing:
+      # Chỉ tải lên TestFlight cho người thử nội bộ, không gửi Apple duyệt beta.
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
+
+  # Chỉ biên dịch để soát lỗi phần iPhone: không cần tài khoản Apple, không tải lên đâu cả.
+  sunny-reel-ios-check:
+    name: Sunny Reel (thử biên dịch iOS)
+    working_directory: sunny_reel
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      flutter: 3.50.3
+      xcode: latest
+    scripts:
+      - name: Cài thư viện
+        script: flutter pub get
+      - name: Biên dịch, không ký
+        script: flutter build ios --release --no-codesign
